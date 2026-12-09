@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a set $X$, let $F(x,y,z)=[x,y,z]$ be a ternary operation",
+      "id": "carrier-operation-basepoint-and-map",
+      "lean_fragment": "∀ (X : Type u) (F : X → X → X → X) (c : X) (i : X → X),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F(F(x,y,z),F(x,t,p),q)=F(x,F(y,t,q),F(z,p,q))$",
+      "id": "elementary-two-solution",
+      "lean_fragment": "∀ x y z t p q : X,\n    F (F x y z) (F x t p) q = F x (F y t q) (F z p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F(c,c,c)=c$",
+      "id": "idempotent-basepoint",
+      "lean_fragment": "F c c c = c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i(F(c,x,c))=F(c,i(x),c)=x$",
+      "id": "both-inverse-identities",
+      "lean_fragment": "(∀ x : X, i (F c x c) = x) →\n    (∀ x : X, F c (i x) c = x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F(i(x),i(y),c)=i(F(x,y,c))$",
+      "id": "compatibility-with-first-binary-slice",
+      "lean_fragment": "(∀ x y : X, F (i x) (i y) c = i (F x y c)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F(c,i(x),i(y))=i(F(c,x,y))$",
+      "id": "compatibility-with-second-binary-slice",
+      "lean_fragment": "(∀ x y : X, F c (i x) (i y) = i (F c x y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x\\circ y=F(c,x,y)$ and $x\\mathbin{\\cdot}y=F(x,i(y),c)$",
+      "id": "prescribed-reconstruction",
+      "lean_fragment": "F x (i (F c y z)) c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $F(x,y,z)=x\\mathbin{\\cdot}(y\\circ z)=F(x,i(F(c,y,z)),c)$ hold for all $x,y,z\\in X$ and every such choice of $X,F,c,i$?",
+      "id": "pointwise-equality",
+      "lean_fragment": "∀ x y z : X, F x y z = BardakovTernaryReconstruction.reconstruct F c i x y z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b2c5cdeac6f3b88a2ba9993d40b991a5f5d33a9",
+  "reading": {
+    "en": {
+      "contribution": "The target uses Corollary 9.3 to express the tetrahedron equation and transcribes the full reconstruction question with all five conditions of Proposition 9.11.",
+      "credit": "Valeriy Bardakov, Bogdan Chuzinov, Ivan Emel’yanenkov, Maxim Ivanov, Tatyana Kozlovskaya and Vadim Leshkov posed Question 9.12 in arXiv:2206.08906v1 (17 June 2022), p. 41, and proved the two constructions in Propositions 9.10 and 9.11.",
+      "motivation": "The prescribed extraction records two binary slices of an elementary 2-solution. The question asks whether these data recover its ternary operation everywhere.",
+      "statement": "For a set $X$, let $F(x,y,z)=[x,y,z]$ be a ternary operation for which $R(x,y,z)=(x,F(x,y,z),z)$ is an elementary 2-solution of the tetrahedron equation. Take $c\\in X$ and $i:X\\to X$ satisfying Proposition 9.11 as specified below. Define $x\\circ y=F(c,x,y)$ and $x\\mathbin{\\cdot}y=F(x,i(y),c)$, the two operations used to reconstruct the solution from the resulting second tetrahedral 4-groupoid ($T_2$-groupoid). Must $F(x,y,z)=x\\mathbin{\\cdot}(y\\circ z)=F(x,i(F(c,y,z)),c)$ hold for all $x,y,z\\in X$ and every such choice of $X,F,c,i$?",
+      "title": "Reconstruction of the Ternary Operation of an Elementary 2-Solution of the Tetrahedron Equation (Bardakov et al., Question 9.12)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用推论 9.3 的恒等式表述四面体方程，保留命题 9.11 的五条条件及对重构等式的全称量化。",
+      "credit": "原题由 Valeriy Bardakov、Bogdan Chuzinov、Ivan Emel’yanenkov、Maxim Ivanov、Tatyana Kozlovskaya 和 Vadim Leshkov 在 2022 年 6 月 17 日的 arXiv:2206.08906v1 第 41 页提出，构造见命题 9.10 和 9.11。",
+      "motivation": "命题 9.11 从第二类初等解提取二元运算。原题询问这组数据能否恢复全部三元运算值。",
+      "statement": "设 $X$ 为集合，三元运算 $F(x,y,z)=[x,y,z]$ 使 $R(x,y,z)=(x,F(x,y,z),z)$ 成为四面体方程的第二类初等解。取满足下列命题 9.11 假设的 $c\\in X$ 和 $i:X\\to X$。令 $x\\circ y=F(c,x,y)$、$x\\mathbin{\\cdot}y=F(x,i(y),c)$，这是从所得第二四面体 4-广群（$T_2$-广群）重构解所用的两个运算。对于任意这样的 $X,F,c,i$ 和任意 $x,y,z\\in X$，是否都有 $F(x,y,z)=x\\mathbin{\\cdot}(y\\circ z)=F(x,i(F(c,y,z)),c)$？",
+      "title": "四面体方程第二类初等解的三元运算重构（Bardakov 等，问题 9.12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023423-3A29-BardakovElementaryTwoTernaryReconstruction",
+  "review_scope": {
+    "boundary_cases": "The choice c excludes the empty carrier. The target covers singleton and larger carriers and triples with repeated elements.",
+    "correspondence": {
+      "conclusion": "For each admissible choice of X,F,c,i and every triple, the original value equals the reconstructed value.",
+      "correspondence": "The target uses equality of the middle coordinates of the original and reconstructed maps. Their outer coordinates agree by construction. Proposition 9.11 supplies the groupoid axioms for the four extracted operations.",
+      "definitions": "The ternar is a set X with operation F. The unary map {·} is i. Substitute the prescribed binary definitions into x · (y ∘ z) to obtain F(x,i(F(c,y,z)),c).",
+      "hypotheses": "The elementary 2-solution identity in all six variables, idempotence at c, both inverse conditions, and both slice compatibility identities in all their variables.",
+      "reviewer": "site-review-4TN6aM3LHyvOR7UMFiRY1SCbgQE5plrKoZkuaykBJXk",
+      "scope": "Question 9.12 in the cited preprint. The unnumbered preceding question considers the converse of Proposition 9.10, and Example 9.13 considers a vector-space family.",
+      "source_statement": "arXiv:2206.08906v1, §9.3, p. 41, Question 9.12 together with Proposition 9.11. The equation characterizing elementary 2-solutions is Corollary 9.3 on p. 38."
+    },
+    "dependencies": "The mathematical correspondence uses Corollary 9.3 and Propositions 9.10 and 9.11. Target.lean imports Mathlib.Data.Bool.Basic. Independent kernel verification of the disproof uses the frozen target and the Mathlib environment, with zero axioms.",
+    "domains": "X is arbitrary, c is an element of X, F is total on triples and i is a total unary map. There is no cardinality or algebraic structure hypothesis on X.",
+    "nonvacuity": "The middle projection on any nonempty set, with identity i, satisfies the premises for every basepoint. The two-element field operation F(x,y,z) = y + xz with c = 0 and identity i gives a counterexample.",
+    "preparer": "site-publication-5b2c5cdeac6f3b88a2ba9993d40b991a5f5d33a9",
+    "reviewer": "site-review-4TN6aM3LHyvOR7UMFiRY1SCbgQE5plrKoZkuaykBJXk",
+    "source_sha256": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd",
+    "target_digest": "ca6b34de807c507285c65f2945451d0110fd294931caccb4de66cd34508196b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Valeriy Bardakov",
+      "Bogdan Chuzinov",
+      "Ivan Emel’yanenkov",
+      "Maxim Ivanov",
+      "Tatyana Kozlovskaya",
+      "Vadim Leshkov"
+    ],
+    "locator": "arXiv:2206.08906v1, §9.3, Question 9.12, p. 41. The reconstruction and its hypotheses are in Proposition 9.11 on the same page.",
+    "path": "README.md",
+    "prior_credit": "Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov give the tetrahedron identity in Corollary 9.3 and the two constructions in Propositions 9.10 and 9.11. Example 9.13 discusses a vector-space family and the extraction with an automorphism. The authors ask the general equality in Question 9.12.",
+    "revision": "5b2c5cdeac6f3b88a2ba9993d40b991a5f5d33a9",
+    "sha256": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd"
+  },
+  "source_digest": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd",
+  "sources": {
+    "README.md": {
+      "sha256": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Bool.Basic\n\nuniverse u\n\n/-- Corollary 9.3 of arXiv:2206.08906v1, the tetrahedron equation for an\nelementary 2-solution `(x, F x y z, z)`. -/\ndef BardakovTernaryReconstruction.IsElementaryTwo {X : Type u}\n    (F : X → X → X → X) : Prop :=\n  ∀ x y z t p q : X,\n    F (F x y z) (F x t p) q = F x (F y t q) (F z p q)\n\n/-- Proposition 9.11's operation `x . (y ◦ z)`. -/\ndef BardakovTernaryReconstruction.reconstruct {X : Type u}\n    (F : X → X → X → X) (c : X) (i : X → X) (x y z : X) : X :=\n  F x (i (F c y z)) c\n\n/-- Question 9.12 of arXiv:2206.08906v1. The hypotheses concern the\noriginal operation `F`, the chosen element `c`, and the unary map `i`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type u) (F : X → X → X → X) (c : X) (i : X → X),\n    BardakovTernaryReconstruction.IsElementaryTwo F →\n    F c c c = c →\n    (∀ x : X, i (F c x c) = x) →\n    (∀ x : X, F c (i x) c = x) →\n    (∀ x y : X, F (i x) (i y) c = i (F x y c)) →\n    (∀ x y : X, F c (i x) (i y) = i (F c x y)) →\n    ∀ x y z : X, F x y z = BardakovTernaryReconstruction.reconstruct F c i x y z\n",
+    "state": "preparing",
+    "target_digest": "ca6b34de807c507285c65f2945451d0110fd294931caccb4de66cd34508196b7"
+  },
+  "target_id": "proposition"
+}
