@@ -24,6 +24,30 @@
           "value": "本题检验用所选元素和逆映射提取的二元运算是否保留了恢复原三元运算所需的全部信息。"
         }
       },
+      "review": {
+        "boundary_cases": "The choice c excludes the empty carrier. The target covers singleton and larger carriers and triples with repeated elements.",
+        "correspondence": {
+          "conclusion": "For each admissible choice of X,F,c,i and every triple, the original value equals the reconstructed value.",
+          "correspondence": "The target uses equality of the middle coordinates of the original and reconstructed maps. Their outer coordinates agree by construction. Proposition 9.11 supplies the groupoid axioms for the four extracted operations.",
+          "definitions": "The ternar is a set X with operation F. The unary map {·} is i. Substitute the prescribed binary definitions into x · (y ∘ z) to obtain F(x,i(F(c,y,z)),c).",
+          "hypotheses": "The elementary 2-solution identity in all six variables, idempotence at c, both inverse conditions, and both slice compatibility identities in all their variables.",
+          "reviewer": "site-review-4TN6aM3LHyvOR7UMFiRY1SCbgQE5plrKoZkuaykBJXk",
+          "scope": "Question 9.12 in the cited preprint. The unnumbered preceding question considers the converse of Proposition 9.10, and Example 9.13 considers a vector-space family.",
+          "source_statement": "arXiv:2206.08906v1, §9.3, p. 41, Question 9.12 together with Proposition 9.11. The equation characterizing elementary 2-solutions is Corollary 9.3 on p. 38."
+        },
+        "dependencies": "The mathematical correspondence uses Corollary 9.3 and Propositions 9.10 and 9.11. Target.lean imports Mathlib.Data.Bool.Basic. Independent kernel verification of the disproof uses the frozen target and the Mathlib environment, with zero axioms.",
+        "domains": "X is arbitrary, c is an element of X, F is total on triples and i is a total unary map. There is no cardinality or algebraic structure hypothesis on X.",
+        "evidence": {
+          "audit_sha256": "a364d19a122e537425bfe3c88162f0e5176039fee64245cdafda6d83e62f9db1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "955c38c4621cd73949868bf79da5da00a6996f2bd29ae8e94be693a2d1179d25"
+        },
+        "nonvacuity": "The middle projection on any nonempty set, with identity i, satisfies the premises for every basepoint. The two-element field operation F(x,y,z) = y + xz with c = 0 and identity i gives a counterexample.",
+        "preparer": "site-publication-5b2c5cdeac6f3b88a2ba9993d40b991a5f5d33a9",
+        "reviewer": "site-review-4TN6aM3LHyvOR7UMFiRY1SCbgQE5plrKoZkuaykBJXk",
+        "source_sha256": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd",
+        "target_digest": "ca6b34de807c507285c65f2945451d0110fd294931caccb4de66cd34508196b7"
+      },
       "source": {
         "authors": [
           "Valeriy Bardakov",
@@ -39,7 +63,7 @@
         "revision": "5b2c5cdeac6f3b88a2ba9993d40b991a5f5d33a9",
         "sha256": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca6b34de807c507285c65f2945451d0110fd294931caccb4de66cd34508196b7"
     }
   }
