@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023423-3A29-BardakovElementaryTwoTernaryReconstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a set $X$, let $F(x,y,z)=[x,y,z]$ be a ternary operation for which $R(x,y,z)=(x,F(x,y,z),z)$ is an elementary 2-solution of the tetrahedron equation. Take $c\\in X$ and $i:X\\to X$ satisfying Proposition 9.11 as specified below. Define $x\\circ y=F(c,x,y)$ and $x\\mathbin{\\cdot}y=F(x,i(y),c)$, the two operations used to reconstruct the solution from the resulting second tetrahedral 4-groupoid ($T_2$-groupoid). Must $F(x,y,z)=x\\mathbin{\\cdot}(y\\circ z)=F(x,i(F(c,y,z)),c)$ hold for all $x,y,z\\in X$ and every such choice of $X,F,c,i$?",
+          "title": "Reconstruction of the Ternary Operation of an Elementary 2-Solution of the Tetrahedron Equation (Bardakov et al., Question 9.12)",
+          "value": "The question tests whether the binary operations extracted using the chosen element and inverse map retain enough information to recover the original ternary operation."
+        },
+        "zh": {
+          "statement": "设 $X$ 为集合，三元运算 $F(x,y,z)=[x,y,z]$ 使 $R(x,y,z)=(x,F(x,y,z),z)$ 成为四面体方程的第二类初等解。取满足下列命题 9.11 假设的 $c\\in X$ 和 $i:X\\to X$。令 $x\\circ y=F(c,x,y)$、$x\\mathbin{\\cdot}y=F(x,i(y),c)$，这是从所得第二四面体 4-广群（$T_2$-广群）重构解所用的两个运算。对于任意这样的 $X,F,c,i$ 和任意 $x,y,z\\in X$，是否都有 $F(x,y,z)=x\\mathbin{\\cdot}(y\\circ z)=F(x,i(F(c,y,z)),c)$？",
+          "title": "四面体方程第二类初等解的三元运算重构（Bardakov 等，问题 9.12）",
+          "value": "本题检验用所选元素和逆映射提取的二元运算是否保留了恢复原三元运算所需的全部信息。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Valeriy Bardakov",
+          "Bogdan Chuzinov",
+          "Ivan Emel’yanenkov",
+          "Maxim Ivanov",
+          "Tatyana Kozlovskaya",
+          "Vadim Leshkov"
+        ],
+        "locator": "arXiv:2206.08906v1, §9.3, Question 9.12, p. 41. The reconstruction and its hypotheses are in Proposition 9.11 on the same page.",
+        "path": "README.md",
+        "prior_credit": "Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov give the tetrahedron identity in Corollary 9.3 and the two constructions in Propositions 9.10 and 9.11. Example 9.13 discusses a vector-space family and the extraction with an automorphism. The authors ask the general equality in Question 9.12.",
+        "revision": "5b2c5cdeac6f3b88a2ba9993d40b991a5f5d33a9",
+        "sha256": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd"
+      },
+      "state": "preparing",
+      "target_digest": "ca6b34de807c507285c65f2945451d0110fd294931caccb4de66cd34508196b7"
+    }
+  }
 }
