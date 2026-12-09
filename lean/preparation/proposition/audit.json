@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty carrier has no basepoint. The singleton carrier satisfies the conclusion.",
+      "clause": "carrier-operation-basepoint-and-map",
+      "conclusion": "The universal conclusion applies to each admissible choice.",
+      "definitions": "The algebraic carrier is an arbitrary Type u and both operations are total.",
+      "dependencies": "Lean function types and equality.",
+      "hypotheses": "The choice of c makes the carrier inhabited. The Proposition 9.11 hypotheses constrain i.",
+      "nonvacuity": "The middle projection with any basepoint and identity i gives admissible data on every nonempty set.",
+      "quantifiers": "Every set, ternary operation, basepoint and unary map satisfying the assumptions.",
+      "scope_and_credit": "Question 9.12 in the setting of Proposition 9.11, arXiv:2206.08906v1, p. 41.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No injectivity or finiteness conditions are required in Corollary 9.3.",
+      "clause": "elementary-two-solution",
+      "conclusion": "The target assumes this identity before asking for reconstruction.",
+      "definitions": "F is the middle component of the map R(x,y,z) = (x,F(x,y,z),z).",
+      "dependencies": "Corollary 9.3, equation (9.1.1), p. 38.",
+      "hypotheses": "The premise is the exact tetrahedron identity for an elementary 2-solution.",
+      "nonvacuity": "For F(x,y,z) = y, both sides equal t.",
+      "quantifiers": "All six inputs vary independently over X, including coincident values.",
+      "scope_and_credit": "The equivalence of the tetrahedron equation and this identity is credited to the six paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All admissible c are included.",
+      "clause": "idempotent-basepoint",
+      "conclusion": "The reconstruction uses the same c twice.",
+      "definitions": "The value of the original ternary operation at the triple (c,c,c) equals the chosen basepoint c.",
+      "dependencies": "Equality in the ambient carrier.",
+      "hypotheses": "This is the basepoint assumption of Proposition 9.11.",
+      "nonvacuity": "For F(x,y,z) = y, every element is an admissible c with i the identity.",
+      "quantifiers": "The equation holds for the chosen c.",
+      "scope_and_credit": "This is the idempotence condition in Proposition 9.11 of Bardakov et al., p. 41.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For each fixed c, the inverse is determined by the two equations when it exists.",
+      "clause": "both-inverse-identities",
+      "conclusion": "The reconstruction uses this same inverse i.",
+      "definitions": "i is the two-sided inverse of the unary map x ↦ F(c,x,c).",
+      "dependencies": "Proposition 9.11 and elementary function composition.",
+      "hypotheses": "The two equations are separate premises and imply bijectivity of the unary map.",
+      "nonvacuity": "The middle projection makes the unary map and its inverse identities.",
+      "quantifiers": "Both equations hold for every x in X.",
+      "scope_and_credit": "The two inverse equations are the two ends of the source’s displayed chained equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs may equal c or each other.",
+      "clause": "compatibility-with-first-binary-slice",
+      "conclusion": "The slice compatibility is assumed in the reconstruction question.",
+      "definitions": "The last input is fixed at c in each ternary expression.",
+      "dependencies": "This condition is the first compatibility equation in Proposition 9.11, p. 41.",
+      "hypotheses": "i preserves the operation x*y = F(x,y,c).",
+      "nonvacuity": "The identity map satisfies the compatibility for every F.",
+      "quantifiers": "Every ordered pair (x,y) in X × X is included in this compatibility condition.",
+      "scope_and_credit": "This is the first of the two binarily quantified compatibility identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs may equal c or each other.",
+      "clause": "compatibility-with-second-binary-slice",
+      "conclusion": "The slice compatibility is assumed in the reconstruction question.",
+      "definitions": "The first input is fixed at c in each ternary expression.",
+      "dependencies": "This condition is the second compatibility equation in Proposition 9.11, p. 41.",
+      "hypotheses": "i preserves the operation x ∘ y = F(c,x,y).",
+      "nonvacuity": "The identity map satisfies the compatibility for every F.",
+      "quantifiers": "Every ordered pair (x,y) in X × X is included in this compatibility condition.",
+      "scope_and_credit": "This is the second of the two binarily quantified compatibility identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression is defined on all triples.",
+      "clause": "prescribed-reconstruction",
+      "conclusion": "The ternary function x · (y ∘ z) is definitionally F(x,i(F(c,y,z)),c).",
+      "definitions": "Substitute y ∘ z for the second argument of x · y.",
+      "dependencies": "Propositions 9.10 and 9.11. Proposition 9.11 derives the groupoid axioms for the four operations.",
+      "hypotheses": "Both operations come from the same F, c and i.",
+      "nonvacuity": "For the middle projection the reconstruction is again the middle projection.",
+      "quantifiers": "The two binary definitions and their composite apply to all arguments.",
+      "scope_and_credit": "Proposition 9.10 gives the composition and Proposition 9.11 gives the operations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The question applies to all admissible data, including the two-element carrier.",
+      "clause": "pointwise-equality",
+      "conclusion": "The proposition is the full universal equality asked in Question 9.12.",
+      "definitions": "Equality of the middle components is equality of the two maps because their other components are x and z.",
+      "dependencies": "The Lean target unfolds the prescribed reconstruction. The counterexample checks all six-variable inputs by Boolean computation.",
+      "hypotheses": "The elementary identity and all Proposition 9.11 identities are explicit antecedents.",
+      "nonvacuity": "Over the two-element field take F(x,y,z) = y + xz, c = 0 and i the identity. All premises hold and the equality fails at (1,0,1).",
+      "quantifiers": "All triples and all admissible data in the opening binder.",
+      "scope_and_credit": "Question 9.12 is posed by Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov. Example 9.13 gives a vector-space family. The adjacent question is about existence of groupoid operations recovering an arbitrary elementary 2-solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "955c38c4621cd73949868bf79da5da00a6996f2bd29ae8e94be693a2d1179d25",
+  "repository": "lean4human/L4H-20261209-023423-3A29-BardakovElementaryTwoTernaryReconstruction",
+  "reviewer_operation": "site-review-4TN6aM3LHyvOR7UMFiRY1SCbgQE5plrKoZkuaykBJXk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, the submitted Chinese rendering and the Lean proposition match Question 9.12 in the setting of Proposition 9.11. Corollary 9.3 supplies the six-variable identity. The target accounts for idempotence at c, both directions of inversion, both compatibility identities, the precise binary composition, and all input quantifiers. Proposition 9.11 yields the other binary operations and the groupoid axioms under these conditions. The universal affirmative statement records the question and admits either a proof or a disproof.",
+  "source_digest": "5d2a030989a92c2bfda4f3f9fc5f5f7a3a3832d2350bf65a496f1910f57d85cd",
+  "target_id": "proposition"
+}
